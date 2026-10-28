@@ -1,0 +1,3 @@
+stream_fir4: generic synthesis passed; 10558 output bytes; NOT vendor implementation
+stream_crc32: generic synthesis passed; 10442 output bytes; NOT vendor implementation
+health_monitor: generic synthesis passed; 14980 output bytes; NOT vendor implementation

@@ -1,4 +1,8 @@
-# Portable FPGA accelerator direction — 2026-10-28
+# Portable FPGA accelerator direction — historical comparison
+
+**Superseded decision:** XEM8305-AU15P is now the primary target. The shortlist
+below is retained as history, not a pending board selection. Read
+[XEM8305_DECISION.md](XEM8305_DECISION.md) and [XEM8305_CARRIER.md](XEM8305_CARRIER.md).
 
 This extends the project beyond entropy research without claiming an implemented
 general-purpose accelerator. Existing host library/protocol work remains reusable.
@@ -65,8 +69,7 @@ CPU hardware instructions; measure the whole path first.
 ## Implemented increment in this update
 
 `gateware/stream_crc32.vhd` and its known-vector testbench are provided as a first
-portable kernel. Host reference already exists as eb_crc32. HDL simulation remains
-pending on a machine with GHDL; no board integration or speedup claim is made.
+portable kernel. Host reference already exists as eb_crc32. HDL simulation was subsequently verified with GHDL (see below); no board integration or speedup claim is made.
 
 ## Verified software increment on macOS arm64
 

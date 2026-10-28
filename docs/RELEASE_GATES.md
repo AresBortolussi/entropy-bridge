@@ -15,7 +15,8 @@
 - CPU batch timing and explicit simulation/diagnostic capture tools are implemented.
 
 ## Required before a working FPGA prototype
-- Board purchase and revision check; no purchase performed.
+- XEM8305-AU15P variant/revision, approved SDK/examples and exported XDC verification.
+- No purchase is authorized; physical validation awaits available hardware.
 - Noise-source architecture and vendor primitives/placement constraints.
 - CDC/sampling analysis. Do not directly use metastable signals as arbitrary logic.
 - Portable UART/packetizer are simulated; board top-level/pin constraints remain open.
@@ -45,3 +46,13 @@ The default divider 234 approximates 115200 baud from 27 MHz; it is a parameter,
 not proof of a board clock or pin mapping. There is no complete noise-source image.
 GHDL generic synthesis succeeds for FIR; that is not vendor place-and-route,
 physical resource accounting, CDC sign-off or a board timing report.
+
+## XEM8305 integration gates
+
+The primary platform decision is final; exact speed grade, pin constraints, carrier
+schematic/layout, power budget and thermal/mechanical assembly remain unfrozen.
+See XEM8305_DECISION.md and XEM8305_CARRIER.md. FrontPanel SDK adapter and board
+image are not implemented; runtime request fails explicitly. Separate the host
+macOS build from supported x86-64 Linux/Windows Vivado implementation. Validate
+loopback, partial transfer/timeouts/reconnect, FIR equivalence and full roundtrip
+CPU→USB→FPGA→USB→CPU against optimized CPU before reporting acceleration.

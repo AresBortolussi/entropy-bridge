@@ -45,15 +45,17 @@ Do not send keys or trust identity on the basis of this protocol.
 
 ## Hardware target and honest boundary
 
-Reference prototype: Sipeed Tang Nano 20K, approximately 54.04 x 22.55 mm,
-USB-C, Gowin GW2AR-18 FPGA, BL616 USB/JTAG/UART bridge. USB-C is the connector;
-this design does not implement USB4 or Thunderbolt. UART throughput, not the USB
-bridge's advertised signaling speed, limits this prototype.
+Primary FPGA target: **Opal Kelly XEM8305-AU15P**, USB 3.0 through its USB-C
+FrontPanel data interface, with separate carrier power. Tang Nano, SYZYGY Hub and
+other candidates are no longer primary targets. Variant and constraints are not
+frozen. See [verified decision/toolchain register](docs/XEM8305_DECISION.md) and
+[minimal carrier/chassis study](docs/XEM8305_CARRIER.md).
 
-Official sources:
-- https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html
-- https://dl.sipeed.com/fileList/TANG/Nano_20K/1_Datasheet/Sipeed%20Tang%20nano%2020K%20Datasheet%20V1.3-en_US.pdf
-- https://csrc.nist.gov/pubs/sp/800/90/b/final
+The public C ABI remains independent of the SDK; a future internal FrontPanel
+adapter may use C++. `eb_accel.h` provides explicit CPU and software simulator
+backends plus streaming CRC/count/histogram. Selecting FrontPanel currently fails
+with `EB_ACCEL_UNAVAILABLE`; it never executes a disguised CPU job. Hardware
+transport, FPGA image and end-to-end USB benchmarks remain unimplemented.
 
 `gateware/health_monitor.vhd` provides a binary-source repetition/adaptive-proportion
 monitor with a startup gate and latched failure. Thresholds are illustrative lab

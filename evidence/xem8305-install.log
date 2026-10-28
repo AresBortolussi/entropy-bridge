@@ -1,0 +1,9 @@
+-- Install configuration: "Release"
+-- Installing: /tmp/eb-xem8305-install/lib/libentropybridge.a
+-- Installing: /tmp/eb-xem8305-install/lib/libentropybridge.0.1.0.dylib
+-- Installing: /tmp/eb-xem8305-install/lib/libentropybridge.0.dylib
+-- Installing: /tmp/eb-xem8305-install/lib/libentropybridge.dylib
+-- Installing: /tmp/eb-xem8305-install/bin/entropy-bridge
+-- Installing: /tmp/eb-xem8305-install/include/entropybridge.h
+-- Installing: /tmp/eb-xem8305-install/include/eb_dsp.h
+-- Installing: /tmp/eb-xem8305-install/include/eb_accel.h
