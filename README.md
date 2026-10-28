@@ -1,0 +1,89 @@
+# Entropy Bridge
+
+Development-stage C17 library and FPGA research platform for inspecting external
+entropy sources. This is **not a validated hardware random number generator**.
+The operating-system random backend is usable now; hardware APIs expose diagnostic
+frames only. No claim of FIPS/NIST certification, quantum randomness, tamper
+resistance, or superiority to the OS generator is made.
+
+## Build and use
+
+```
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
+cmake --install build --prefix ./install --config Release
+```
+
+Static/shared libraries and `entropybridge.h` are installed. Link against
+`entropybridge` (Windows static target: `entropybridge_static`). The OS backend
+uses Linux getrandom, macOS SecRandomCopyBytes or Windows BCryptGenRandom.
+No custom DRBG or hybrid combiner is implemented.
+
+```
+entropy-bridge system 32 > random.bin
+entropy-bridge inspect /dev/cu.usbmodemEXAMPLE
+```
+
+`system` produces OS random bytes. `inspect` reads one diagnostic frame over a
+115200 8N1 serial port exposed by the USB bridge. On Windows use a Win32 COM path
+(for example `\\.\COM10`). The library configures the serial link, performs bounded
+reads, validates lengths and CRC, and restores POSIX terminal settings on close.
+After any framing/partial-read error, close/reopen and reset the producer before
+retrying. Do not share a port with another process. Windows/macOS code paths
+are prepared but require actual target CI and device checks; Linux is tested here.
+
+## Protocol v1
+
+Little-endian packet: ASCII `EB01` (4), payload length u32 (1..512), sequence u32,
+flags u32, payload, CRC-32/ISO-HDLC u32 over header+payload. Flag 1: device reports
+health OK; flag 2: simulated source. Unknown flags and malformed frames are rejected.
+`eb_accept` checks health, simulation and sequence continuity; callers own the
+expected sequence. Sequence wrap is modulo 2^32. CRC and counters do not authenticate
+the device and cannot prevent deliberate substitution or replay by an attacker.
+Do not send keys or trust identity on the basis of this protocol.
+
+## Hardware target and honest boundary
+
+Reference prototype: Sipeed Tang Nano 20K, approximately 54.04 x 22.55 mm,
+USB-C, Gowin GW2AR-18 FPGA, BL616 USB/JTAG/UART bridge. USB-C is the connector;
+this design does not implement USB4 or Thunderbolt. UART throughput, not the USB
+bridge's advertised signaling speed, limits this prototype.
+
+Official sources:
+- https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html
+- https://dl.sipeed.com/fileList/TANG/Nano_20K/1_Datasheet/Sipeed%20Tang%20nano%2020K%20Datasheet%20V1.3-en_US.pdf
+- https://csrc.nist.gov/pubs/sp/800/90/b/final
+
+`gateware/health_monitor.vhd` provides a binary-source repetition/adaptive-proportion
+monitor with a startup gate and latched failure. Thresholds are illustrative lab
+parameters, not derived from a measured min-entropy estimate. It is a component,
+not a complete FPGA image. Testbench:
+
+```
+ghdl -a --std=08 gateware/health_monitor.vhd gateware/tb_health_monitor.vhd
+ghdl -e --std=08 tb_health_monitor
+ghdl -r --std=08 tb_health_monitor --assert-level=error --stop-time=5us
+```
+
+No physical board was available for validation. Missing before hardware operation:
+source-specific noise circuit, sampling/CDC design, vendor placement constraints,
+UART packetizer/top level and verified pin mapping. Missing before cryptographic
+use: measured entropy, restart/environment tests, justified health thresholds,
+reviewed conditioning and integration, and independent security review.
+
+The simulator/PTY tests exercise transport only and never establish physical
+entropy. Do not label simulated bytes as hardware output. No raw/noise data is
+silently substituted for operating-system random output.
+
+## Tests
+
+C tests cover CRC reference vector, packet limits/corruption, health/simulation/
+sequence rejection and OS API behavior. POSIX serial tests use a pseudo-terminal:
+
+```
+EB_TEST_LIBRARY="$PWD/build/libentropybridge.so" python3 -m unittest discover -s tests -p 'test_*.py' -v
+```
+
+On macOS use the `.dylib` path. Hardware throughput, temperature behavior and
+USB-C cable interoperability are explicitly unmeasured.
