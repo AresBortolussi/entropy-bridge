@@ -1,0 +1,8 @@
+-- Install configuration: "Release"
+-- Installing: install/lib/libentropybridge.a
+-- Installing: install/lib/libentropybridge.0.1.0.dylib
+-- Up-to-date: install/lib/libentropybridge.0.dylib
+-- Up-to-date: install/lib/libentropybridge.dylib
+-- Installing: install/bin/entropy-bridge
+-- Up-to-date: install/include/entropybridge.h
+-- Installing: install/include/eb_dsp.h

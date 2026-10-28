@@ -14,15 +14,20 @@ jobs:
       - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
       - run: cmake --build build --config Release
       - run: ctest --test-dir build -C Release --output-on-failure
+      - uses: actions/setup-python@v5
+        if: runner.os != 'Windows'
+        with:
+          python-version: '3.12'
+      - name: POSIX serial and diagnostic lab tests
+        if: runner.os != 'Windows'
+        run: python3 scripts/test_host.py
   hdl:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y ghdl
-      - run: ghdl -a --std=08 gateware/health_monitor.vhd gateware/tb_health_monitor.vhd
-      - run: ghdl -e --std=08 tb_health_monitor
-      - run: ghdl -r --std=08 tb_health_monitor --assert-level=error --stop-time=5us
-      - run: ghdl -a --std=08 gateware/stream_crc32.vhd gateware/tb_stream_crc32.vhd
-      - run: ghdl -e --std=08 tb_stream_crc32
-      - run: ghdl -r --std=08 tb_stream_crc32 --assert-level=error --stop-time=5us
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build
+      - run: python3 scripts/verify_hdl.py
+        env:
+          EB_TEST_LIBRARY: ${{ github.workspace }}/build/libentropybridge.so

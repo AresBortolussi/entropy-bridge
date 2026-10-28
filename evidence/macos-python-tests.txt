@@ -1,0 +1,11 @@
+test_reproducible_simulation_and_fault_reports (test_lab.Lab.test_reproducible_simulation_and_fault_reports) ... ok
+test_crc_corruption_rejected_and_cleared (test_serial.SerialTests.test_crc_corruption_rejected_and_cleared) ... ok
+test_oversized_header_rejected (test_serial.SerialTests.test_oversized_header_rejected) ... ok
+test_timeout_bounded_argument (test_serial.SerialTests.test_timeout_bounded_argument) ... ok
+test_truncation_times_out (test_serial.SerialTests.test_truncation_times_out) ... ok
+test_valid_frame (test_serial.SerialTests.test_valid_frame) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.290s
+
+OK
