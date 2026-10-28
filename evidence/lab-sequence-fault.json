@@ -1,0 +1,119 @@
+{
+  "cryptographic_entropy_validated": false,
+  "fault": "sequence",
+  "records": [
+    {
+      "bytes": 64,
+      "decode_status": 0,
+      "distinct_byte_values": 58,
+      "health_reported": true,
+      "index": 0,
+      "sequence": 0,
+      "sequence_contiguous": true,
+      "sha256": "e8d2974810e893d5fd5c031442930c892cdae582fac44e6b0987fdda30b9145f",
+      "simulated": true
+    },
+    {
+      "bytes": 64,
+      "decode_status": 0,
+      "distinct_byte_values": 57,
+      "health_reported": true,
+      "index": 1,
+      "sequence": 2,
+      "sequence_contiguous": false,
+      "sha256": "b16da528b8ef4dff535d9a9b7ce1a7ac6e4864fde93b746612fedb61c770abca",
+      "simulated": true
+    },
+    {
+      "bytes": 64,
+      "decode_status": 0,
+      "distinct_byte_values": 60,
+      "health_reported": true,
+      "index": 2,
+      "sequence": 3,
+      "sequence_contiguous": true,
+      "sha256": "e97a23fe6a126b89bc3e7532ca521a4d563ac15dc52353e6749ca3af25ad9611",
+      "simulated": true
+    },
+    {
+      "bytes": 64,
+      "decode_status": 0,
+      "distinct_byte_values": 58,
+      "health_reported": true,
+      "index": 3,
+      "sequence": 4,
+      "sequence_contiguous": true,
+      "sha256": "6df3504c58944098c9a7dba51b5121bb04f3a5f949e7295da25b7fa34021155e",
+      "simulated": true
+    },
+    {
+      "bytes": 64,
+      "decode_status": 0,
+      "distinct_byte_values": 57,
+      "health_reported": true,
+      "index": 4,
+      "sequence": 5,
+      "sequence_contiguous": true,
+      "sha256": "c49e4712bbd865086a7655b4d9952dc2da31943beaac564648614b825175eb89",
+      "simulated": true
+    },
+    {
+      "bytes": 64,
+      "decode_status": 0,
+      "distinct_byte_values": 56,
+      "health_reported": true,
+      "index": 5,
+      "sequence": 6,
+      "sequence_contiguous": true,
+      "sha256": "e3599537c0e313a8dd93f186d15072c781534275701d95250881ca13d13a65d2",
+      "simulated": true
+    },
+    {
+      "bytes": 64,
+      "decode_status": 0,
+      "distinct_byte_values": 57,
+      "health_reported": true,
+      "index": 6,
+      "sequence": 7,
+      "sequence_contiguous": true,
+      "sha256": "8d50f399b368940888e24e66e6373f6b1a74774df1960e70aee386b2e1d01d6e",
+      "simulated": true
+    },
+    {
+      "bytes": 64,
+      "decode_status": 0,
+      "distinct_byte_values": 56,
+      "health_reported": true,
+      "index": 7,
+      "sequence": 8,
+      "sequence_contiguous": true,
+      "sha256": "487b70316c1dc3b280efbb42d55175eda79a8d005ce8ff43f64a93e6f953ca48",
+      "simulated": true
+    },
+    {
+      "bytes": 64,
+      "decode_status": 0,
+      "distinct_byte_values": 56,
+      "health_reported": true,
+      "index": 8,
+      "sequence": 9,
+      "sequence_contiguous": true,
+      "sha256": "efb50bca2d876605f1d3be5fe76242c9fb77d6a4c9d13fc4b529e70eeef741c6",
+      "simulated": true
+    },
+    {
+      "bytes": 64,
+      "decode_status": 0,
+      "distinct_byte_values": 51,
+      "health_reported": true,
+      "index": 9,
+      "sequence": 10,
+      "sequence_contiguous": true,
+      "sha256": "2f75149a38abceef02cf527cad3a5ac41881e009b9c02a96ec9b1e6c1f9eb0cd",
+      "simulated": true
+    }
+  ],
+  "report_version": 1,
+  "seed": 1,
+  "source": "simulate"
+}

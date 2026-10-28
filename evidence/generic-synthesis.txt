@@ -1,0 +1,4 @@
+GHDL 6.0.0 llvm macOS arm64, --std=08 --synth:
+stream_fir4: success (208 lines generic synthesized VHDL)
+diagnostic_uart: success; protocol CRC is combinational in this baseline.
+Not a vendor resource or timing report; no place-and-route or board measurement.

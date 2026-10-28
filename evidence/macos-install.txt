@@ -1,0 +1,8 @@
+-- Install configuration: "Release"
+-- Installing: /Users/ono-sendai/Developer/personal/entropy-bridge/install/lib/libentropybridge.a
+-- Installing: /Users/ono-sendai/Developer/personal/entropy-bridge/install/lib/libentropybridge.0.1.0.dylib
+-- Up-to-date: /Users/ono-sendai/Developer/personal/entropy-bridge/install/lib/libentropybridge.0.dylib
+-- Up-to-date: /Users/ono-sendai/Developer/personal/entropy-bridge/install/lib/libentropybridge.dylib
+-- Installing: /Users/ono-sendai/Developer/personal/entropy-bridge/install/bin/entropy-bridge
+-- Up-to-date: /Users/ono-sendai/Developer/personal/entropy-bridge/install/include/entropybridge.h
+-- Installing: /Users/ono-sendai/Developer/personal/entropy-bridge/install/include/eb_dsp.h

@@ -1,0 +1,42 @@
+{
+  "backend": "cpu",
+  "machine": "arm64",
+  "system": "Darwin",
+  "scope": "host preparation + C FIR + host result consumption; no USB/device",
+  "device_measured": false,
+  "fpga_speedup": null,
+  "results": [
+    {
+      "samples": 16,
+      "iterations": 100,
+      "end_to_end_p50_ns": 2750,
+      "end_to_end_p95_ns": 3084,
+      "c_abi_p50_ns": 459,
+      "checksum": -102253
+    },
+    {
+      "samples": 256,
+      "iterations": 100,
+      "end_to_end_p50_ns": 28791,
+      "end_to_end_p95_ns": 29333,
+      "c_abi_p50_ns": 791,
+      "checksum": -155082
+    },
+    {
+      "samples": 4096,
+      "iterations": 100,
+      "end_to_end_p50_ns": 466334,
+      "end_to_end_p95_ns": 487916,
+      "c_abi_p50_ns": 4167,
+      "checksum": -99349
+    },
+    {
+      "samples": 65536,
+      "iterations": 100,
+      "end_to_end_p50_ns": 7531875,
+      "end_to_end_p95_ns": 7718166,
+      "c_abi_p50_ns": 58729,
+      "checksum": -115234
+    }
+  ]
+}

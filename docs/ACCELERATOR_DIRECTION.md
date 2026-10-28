@@ -67,3 +67,48 @@ CPU hardware instructions; measure the whole path first.
 `gateware/stream_crc32.vhd` and its known-vector testbench are provided as a first
 portable kernel. Host reference already exists as eb_crc32. HDL simulation remains
 pending on a machine with GHDL; no board integration or speedup claim is made.
+
+## Verified software increment on macOS arm64
+
+The portable gain-2 four-tap Q1.15 boxcar FIR is implemented in
+`gateware/stream_fir4.vhd` and `src/dsp.c`, with a C ABI in `eb_dsp.h`.
+It rounds nearest (ties away from zero), saturates to signed 16 bits, starts
+with zero history and preserves history across input bubbles. A one-slot elastic
+output register holds data under backpressure. Reset clears history and output.
+`verify_hdl.py` executes GHDL against the C oracle for 4,096 deterministic cycles,
+including boundary values, saturation, reset while stalled and output backpressure.
+The existing CRC and health monitor testbenches also pass with GHDL 6.0.0.
+
+`benchmarks/fir_cpu.py` records host preparation, C ABI/filter execution and host
+result consumption for 16..65,536 samples. Machine-specific results are under
+`evidence/`. There is no device backend measurement, transfer measurement,
+optimized CPU comparison or FPGA speedup claim. CPU remains the executable backend.
+The gain-2 filter is a numeric/transport baseline, not a production signal design.
+
+## Carrier, thermal and licensing decision gates
+
+All candidates remain within the nominal module/board envelope of 100 x 100 mm;
+a complete carrier, connectors, cable bend radius and enclosure must also fit.
+Tang/OrangeCrab can begin with onboard USB power; sensor carrier consumption and
+regulator margins still need a budget. Cynthion port power roles must follow its
+hardware documentation. XEM8305 requires a mating carrier and external 5..15 V
+power through its expansion connectors; USB-C alone does not power a complete unit.
+
+For each full design record rail current, FPGA junction estimate, ambient limit,
+heatsink volume and airflow. No measured power/thermal values are available here.
+Start with passive cooling only after a resource/switching estimate supports it.
+
+OrangeCrab hardware sources identify CERN-OHL-S-2.0; preserve notices and review
+obligations for modified distributed boards. Cynthion is open hardware but its
+hardware, gateware and host packages have separate licenses: inventory the exact
+revisions before redistribution. Gowin tool licensing and macOS support remain
+separate gates from Tang board ownership. XEM8305 needs review of AMD Vivado device
+support and Opal Kelly FrontPanel SDK redistribution terms; do not infer a
+commercial redistribution right from a download link. No vendor SDK is bundled.
+The bare module specifications are not an approved portable product design.
+
+Manufacturer pages rechecked for this increment:
+https://docs.opalkelly.com/xem8305/specifications/
+https://orangecrab-fpga.github.io/orangecrab-hardware/docs/r0.2.1/
+https://www.greatscottgadgets.com/cynthion/
+https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html

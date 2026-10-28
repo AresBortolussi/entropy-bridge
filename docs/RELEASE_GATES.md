@@ -10,7 +10,9 @@
 ## Gateware component implemented
 - Repetition test, binary adaptive-proportion window and startup gate.
 - Sticky failure and reset, illustrative thresholds.
-- Testbench prepared. No local HDL simulator was available; CI has not run yet.
+- Health and CRC testbenches pass with GHDL 6.0.0 on macOS arm64.
+- FIR C/HDL equivalence passes 4,096 cycles including reset and backpressure.
+- CPU batch timing and explicit simulation/diagnostic capture tools are implemented.
 
 ## Required before a working FPGA prototype
 - Board purchase and revision check; no purchase performed.
@@ -30,3 +32,16 @@
 
 No all-clear is implied by successful host tests. Until these gates are met,
 cryptographic callers use eb_system_random, not device payloads.
+
+## Portable diagnostic UART increment
+
+`diagnostic_packetizer.vhd`, `uart_tx.vhd` and `diagnostic_uart.vhd` implement
+one-byte EB01 diagnostic frames, sequence counting and CRC with backpressure.
+The default source flag is simulated. No source is instantiated: the integrator
+must supply synchronous samples and reset. The UART testbench serializes two
+frames at a reduced simulation divider; the host C decoder verifies payload,
+CRC, flags and sequence, and eb_accept rejects the simulated frames.
+The default divider 234 approximates 115200 baud from 27 MHz; it is a parameter,
+not proof of a board clock or pin mapping. There is no complete noise-source image.
+GHDL generic synthesis succeeds for FIR; that is not vendor place-and-route,
+physical resource accounting, CDC sign-off or a board timing report.

@@ -87,3 +87,25 @@ EB_TEST_LIBRARY="$PWD/build/libentropybridge.so" python3 -m unittest discover -s
 
 On macOS use the `.dylib` path. Hardware throughput, temperature behavior and
 USB-C cable interoperability are explicitly unmeasured.
+
+## DSP and Entropy Lab
+
+The explicit CPU FIR backend and matching portable VHDL kernel are described in
+[the accelerator direction](docs/ACCELERATOR_DIRECTION.md). Build with CMake;
+`eb_dsp.h` is installed alongside the host API. No FPGA offload is selected silently.
+
+```
+EB_TEST_LIBRARY="$PWD/build/libentropybridge.dylib" python3 scripts/verify_hdl.py
+EB_TEST_LIBRARY="$PWD/build/libentropybridge.dylib" python3 benchmarks/fir_cpu.py
+EB_TEST_LIBRARY="$PWD/build/libentropybridge.dylib" python3 scripts/entropy_lab.py simulate --fault crc
+EB_TEST_LIBRARY="$PWD/build/libentropybridge.dylib" python3 scripts/entropy_lab.py capture /dev/cu.usbmodemEXAMPLE --frames 10
+```
+
+Set `GHDL` to the simulator executable when it is not on PATH. Linux uses `.so`.
+Entropy Lab outputs reproducible JSON with source/simulation flags, sequence and
+CRC failures and diagnostic summaries. Capture is explicitly requested, bounded
+to 1,000 frames, and never used as OS random output. No raw payload is persisted.
+Simulated stuck/health/sequence/CRC faults test reporting, not physical entropy.
+GHDL simulation, CTest, OS random and PTY transport now pass on macOS arm64;
+see `evidence/` for recorded results. Board synthesis, timing and physical testing
+remain open, as do the cryptographic release gates.
