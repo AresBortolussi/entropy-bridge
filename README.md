@@ -68,7 +68,9 @@ ghdl -r --std=08 tb_health_monitor --assert-level=error --stop-time=5us
 
 No physical board was available for validation. Missing before hardware operation:
 source-specific noise circuit, sampling/CDC design, vendor placement constraints,
-UART packetizer/top level and verified pin mapping. Missing before cryptographic
+board-specific top-level integration and verified pin mapping. Portable diagnostic
+packetizer/UART components are now simulated against the C decoder; they do not
+instantiate a physical noise source. Missing before cryptographic
 use: measured entropy, restart/environment tests, justified health thresholds,
 reviewed conditioning and integration, and independent security review.
 

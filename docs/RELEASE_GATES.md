@@ -18,7 +18,7 @@
 - Board purchase and revision check; no purchase performed.
 - Noise-source architecture and vendor primitives/placement constraints.
 - CDC/sampling analysis. Do not directly use metastable signals as arbitrary logic.
-- UART transmitter, packetizer and top-level pin constraints.
+- Portable UART/packetizer are simulated; board top-level/pin constraints remain open.
 - Synthesis/timing report, resource budget and test on the actual board.
 
 ## Required before cryptographic hardware output
