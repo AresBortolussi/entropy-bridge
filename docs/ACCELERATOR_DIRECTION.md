@@ -98,7 +98,7 @@ For each full design record rail current, FPGA junction estimate, ambient limit,
 heatsink volume and airflow. No measured power/thermal values are available here.
 Start with passive cooling only after a resource/switching estimate supports it.
 
-OrangeCrab hardware sources identify CERN-OHL-S-2.0; preserve notices and review
+OrangeCrab upstream LICENCE-CERN-OHL identifies CERN OHL v1.2; preserve notices and review
 obligations for modified distributed boards. Cynthion is open hardware but its
 hardware, gateware and host packages have separate licenses: inventory the exact
 revisions before redistribution. Gowin tool licensing and macOS support remain
@@ -112,3 +112,6 @@ https://docs.opalkelly.com/xem8305/specifications/
 https://orangecrab-fpga.github.io/orangecrab-hardware/docs/r0.2.1/
 https://www.greatscottgadgets.com/cynthion/
 https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html
+
+License checked directly: https://github.com/orangecrab-fpga/orangecrab-hardware/blob/main/LICENCE-CERN-OHL
+Cynthion repository metadata reports BSD-3-Clause; review each distributed component separately.
