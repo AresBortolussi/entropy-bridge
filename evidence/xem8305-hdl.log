@@ -1,0 +1,23 @@
+ld: warning: object file (/private/var/folders/x5/w5x5crzj18x8d4fy0_7lrrwh0000gn/T/eb-hdl-o9oyvheh/e~tb_health_monitor.o) was built for newer 'macOS' version (28.0) than being linked (27.0)
+ld: warning: object file (/private/var/folders/x5/w5x5crzj18x8d4fy0_7lrrwh0000gn/T/eb-hdl-o9oyvheh/tb_health_monitor.o) was built for newer 'macOS' version (28.0) than being linked (27.0)
+ld: warning: object file (/private/var/folders/x5/w5x5crzj18x8d4fy0_7lrrwh0000gn/T/eb-hdl-o9oyvheh/health_monitor.o) was built for newer 'macOS' version (28.0) than being linked (27.0)
+/Users/ono-sendai/Developer/personal/entropy-bridge/gateware/tb_health_monitor.vhd:27:3:@240ns:(report note): health monitor test passed
+simulation stopped @240ns
+ld: warning: object file (/private/var/folders/x5/w5x5crzj18x8d4fy0_7lrrwh0000gn/T/eb-hdl-o9oyvheh/e~tb_stream_crc32.o) was built for newer 'macOS' version (28.0) than being linked (27.0)
+ld: warning: object file (/private/var/folders/x5/w5x5crzj18x8d4fy0_7lrrwh0000gn/T/eb-hdl-o9oyvheh/tb_stream_crc32.o) was built for newer 'macOS' version (28.0) than being linked (27.0)
+ld: warning: object file (/private/var/folders/x5/w5x5crzj18x8d4fy0_7lrrwh0000gn/T/eb-hdl-o9oyvheh/stream_crc32.o) was built for newer 'macOS' version (28.0) than being linked (27.0)
+/Users/ono-sendai/Developer/personal/entropy-bridge/gateware/tb_stream_crc32.vhd:31:5:@120ns:(report note): stream CRC test passed
+simulation stopped @120ns
+ld: warning: object file (/private/var/folders/x5/w5x5crzj18x8d4fy0_7lrrwh0000gn/T/eb-hdl-o9oyvheh/e~tb_stream_fir4.o) was built for newer 'macOS' version (28.0) than being linked (27.0)
+ld: warning: object file (/private/var/folders/x5/w5x5crzj18x8d4fy0_7lrrwh0000gn/T/eb-hdl-o9oyvheh/tb_stream_fir4.o) was built for newer 'macOS' version (28.0) than being linked (27.0)
+ld: warning: object file (/private/var/folders/x5/w5x5crzj18x8d4fy0_7lrrwh0000gn/T/eb-hdl-o9oyvheh/stream_fir4.o) was built for newer 'macOS' version (28.0) than being linked (27.0)
+/Users/ono-sendai/Developer/personal/entropy-bridge/gateware/tb_stream_fir4.vhd:32:4:@40960ns:(report note): FIR C oracle, stalls, reset and saturation passed
+simulation stopped @40960ns
+ld: warning: object file (/private/var/folders/x5/w5x5crzj18x8d4fy0_7lrrwh0000gn/T/eb-hdl-o9oyvheh/e~tb_diagnostic_uart.o) was built for newer 'macOS' version (28.0) than being linked (27.0)
+ld: warning: object file (/private/var/folders/x5/w5x5crzj18x8d4fy0_7lrrwh0000gn/T/eb-hdl-o9oyvheh/tb_diagnostic_uart.o) was built for newer 'macOS' version (28.0) than being linked (27.0)
+ld: warning: object file (/private/var/folders/x5/w5x5crzj18x8d4fy0_7lrrwh0000gn/T/eb-hdl-o9oyvheh/diagnostic_uart.o) was built for newer 'macOS' version (28.0) than being linked (27.0)
+ld: warning: object file (/private/var/folders/x5/w5x5crzj18x8d4fy0_7lrrwh0000gn/T/eb-hdl-o9oyvheh/diagnostic_packetizer.o) was built for newer 'macOS' version (28.0) than being linked (27.0)
+ld: warning: object file (/private/var/folders/x5/w5x5crzj18x8d4fy0_7lrrwh0000gn/T/eb-hdl-o9oyvheh/uart_tx.o) was built for newer 'macOS' version (28.0) than being linked (27.0)
+/Users/ono-sendai/Developer/personal/entropy-bridge/gateware/tb_diagnostic_uart.vhd:40:3:@17215ns:(report note): Diagnostic UART serialized two EB01 frames
+simulation stopped @17215ns
+UART wire output validated by C protocol decoder; simulation rejected by acceptance API

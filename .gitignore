@@ -4,3 +4,4 @@ __pycache__/
 *.o
 *.cf
 tb_health_monitor
+build-*/
