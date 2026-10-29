@@ -113,3 +113,7 @@ Simulated stuck/health/sequence/CRC faults test reporting, not physical entropy.
 GHDL simulation, CTest, OS random and PTY transport now pass on macOS arm64;
 see `evidence/` for recorded results. Board synthesis, timing and physical testing
 remain open, as do the cryptographic release gates.
+
+## Mappa del repository
+
+La [mappa delle cartelle](DIRECTORY_MAP.md) collega le guide dei percorsi mantenuti.
