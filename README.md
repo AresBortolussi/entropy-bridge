@@ -30,8 +30,9 @@ entropy-bridge inspect /dev/cu.usbmodemEXAMPLE
 (for example `\\.\COM10`). The library configures the serial link, performs bounded
 reads, validates lengths and CRC, and restores POSIX terminal settings on close.
 After any framing/partial-read error, close/reopen and reset the producer before
-retrying. Do not share a port with another process. Windows/macOS code paths
-are prepared but require actual target CI and device checks; Linux is tested here.
+retrying. Do not share a port with another process. CI builds the library and runs
+the C tests on Linux, macOS and Windows; serial capture from a physical device is
+not verified on any platform.
 
 ## Protocol v1
 
