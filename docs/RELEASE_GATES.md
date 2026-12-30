@@ -16,7 +16,7 @@
 
 ## Required before a working FPGA prototype
 - XEM8305-AU15P variant/revision, approved SDK/examples and exported XDC verification.
-- No purchase is authorized; physical validation awaits available hardware.
+- An actual board: physical validation awaits available hardware.
 - Noise-source architecture and vendor primitives/placement constraints.
 - CDC/sampling analysis. Do not directly use metastable signals as arbitrary logic.
 - Portable UART/packetizer are simulated; board top-level/pin constraints remain open.

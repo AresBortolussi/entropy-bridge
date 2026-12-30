@@ -2,7 +2,7 @@
 
 Decision: Opal Kelly XEM8305-AU15P is the primary FPGA platform. SYZYGY Hub,
 Tang Nano, OrangeCrab and Cynthion are historical alternatives, not primary targets.
-Preserve existing CPU, protocol, UART and portable HDL work. No hardware purchase.
+Preserve existing CPU, protocol, UART and portable HDL work. No hardware has been bought yet.
 
 ## Verification register
 
@@ -13,21 +13,20 @@ Preserve existing CPU, protocol, UART and portable HDL work. No hardware purchas
 | Variant | [FrontPanel IP configuration](https://docs.opalkelly.com/fphdl/vivado-ip-core/technical-reference/configuration-parameters/) distinguishes -1E and -2E | Do not choose speed grade silently: xcau15p-ffvb676-1-e or xcau15p-ffvb676-2-e must match ordered variant and IP BOARD |
 | Pinout | [Pins](https://pins.opalkelly.com/pin_list/XEM8305), CSV/XDC export | Reviewed power connections; export, hash and review full mapping before schematic/XDC freeze |
 | Examples | [Getting started](https://docs.opalkelly.com/xem8305/getting-started/), [PipeTest](https://docs.opalkelly.com/fpsdk/samples-and-tools/sample-pipetest/) | Sources supplied with SDK; prebuilt board bitfiles published separately |
-| Downloads | [Pins downloads](https://pins.opalkelly.com/downloads) lists 20241010-FP534-XEM8305-AU15P.zip | Direct download returned HTTP 403 here; contents and compatibility with SDK 6.1.0 NOT verified |
+| Downloads | [Pins downloads](https://pins.opalkelly.com/downloads) lists 20241010-FP534-XEM8305-AU15P.zip | Requires an approved account; contents and compatibility with SDK 6.1.0 NOT verified |
 | SDK | [Release notes](https://docs.opalkelly.com/fpsdk/release-notes/) list 6.1.0 C/C++ on macOS 11+, Intel/Apple Silicon | Approved customer registration required; no approved SDK installed/compiled in this increment |
 | License | [Distribution rules](https://docs.opalkelly.com/fpsdk/licensing/), [FPLA](https://www.opalkelly.com/about-us/frontpanel-license/) | Proprietary SDK, not part of our source distribution. Full SDK redistribution prohibited; allowed runtime deployment has conditions and device restrictions. Inventory exact runtime/notices before shipping |
 | Vendor synthesis | [Board file](https://docs.opalkelly.com/xem8305/vivado-board-file/) requires Vivado 2021.1.1+ for Artix UltraScale+ | Board file version is not PCB revision. Pin exact Vivado/IP/board-file versions after actual build |
 
-Do not equate a listed download with a locally verified example. Acquire approved
-SDK access through the user's existing account when available; do not create
-accounts, accept agreements or contact support implicitly.
+A listed download is not a locally verified example. The SDK requires an approved
+Opal Kelly account.
 
 ## macOS host versus FPGA implementation
 
 FrontPanel's macOS host library handles configuration and USB communication;
 it does not synthesize VHDL or run place-and-route. The published SDK build matrix
 supports macOS Intel and Apple Silicon. Our C library and GHDL simulations run
-locally on this Apple Silicon Mac; vendor SDK execution is still untested.
+on Apple Silicon Macs; vendor SDK execution is still untested.
 
 Plan vendor builds on a separate x86-64 Linux machine (for example an exact Ubuntu
 22.04 maintenance release supported by the chosen Vivado) or supported Windows
