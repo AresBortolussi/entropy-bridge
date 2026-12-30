@@ -1,12 +1,10 @@
 # Entropy Bridge
 
-A C17 library and a set of VHDL modules that must agree bit for bit. The C code defines the expected numbers, and simulation checks the circuits against them before any board exists.
+I write a circuit in VHDL, write the same thing in C, and make them agree number by number.
 
-- **DSP:** a fixed-point FIR filter in C and the matching VHDL kernel, compared over 4,096 cycles with stalls, resets and saturation.
-- **Entropy research:** a framed serial protocol, a health monitor and diagnostic tools for external noise sources.
-- **Host library:** a portable C API for Linux, macOS and Windows.
+The main example is a small FIR filter. The C version decides what the right answer is, then a simulation feeds the circuit the same 4,096 cycles, with pauses, resets and values that hit the limit. Around it there's a C library for Linux, macOS and Windows, and the other half of the project: a protocol and a few tools for studying external sources of randomness.
 
-**Status:** software and simulation work. There is no physical board yet, so nothing here measures hardware speed or real entropy. This is **not a validated random number generator**: for cryptography use the operating system generator, which `eb_system_random` exposes.
+There's no board yet. Everything here runs in software or in simulation, so don't look for speed figures or measured entropy, and don't use it as a random number generator: for cryptography there's the one in your operating system, which `eb_system_random` calls.
 
 ## Build
 
@@ -30,7 +28,7 @@ export EB_TEST_LIBRARY="$PWD/build/libentropybridge.so"
 python3 scripts/verify_hdl.py
 ```
 
-The script asks the C library for the expected samples, generates the VHDL testbench data and runs the simulation. [An example with its samples](https://aresbortolussi.github.io/progetti/entropy-bridge.html) is on the portfolio, in Italian.
+The script works out the expected values with the C library, hands them to the VHDL testbenches and runs them. You can see [one run, sample by sample](https://aresbortolussi.github.io/progetti/entropy-bridge.html) on my site (in Italian).
 
 ## Tools
 
@@ -44,11 +42,11 @@ The script asks the C library for the expected samples, generates the VHDL testb
 
 The Python tools need `EB_TEST_LIBRARY`, as above.
 
-## Rules the code follows
+## A few rules I stuck to
 
-- A missing accelerator is an error. Asking for the FPGA returns `EB_ACCEL_UNAVAILABLE`; the work never moves to the CPU in silence.
-- Simulated data carries a flag, and `eb_accept` rejects it.
-- Damaged frames, unknown flags and gaps in the sequence are rejected. A CRC detects accidents, not an attacker.
+If you ask for the FPGA and it isn't there, you get `EB_ACCEL_UNAVAILABLE`. The library won't quietly do the work on the CPU and let you think the board did it.
+
+Simulated data is marked as such, and `eb_accept` refuses it, along with damaged frames, unknown flags and gaps in the sequence. The CRC is there for accidents; it won't stop someone who wants to fool you.
 
 ## Layout
 
@@ -63,6 +61,6 @@ The Python tools need `EB_TEST_LIBRARY`, as above.
 ## Documentation
 
 - [Serial protocol, version 1](docs/PROTOCOL.md)
-- [What is missing before real hardware](docs/RELEASE_GATES.md)
+- [What's missing before real hardware](docs/RELEASE_GATES.md)
 - [Target board: Opal Kelly XEM8305-AU15P](docs/XEM8305_DECISION.md) and [its carrier](docs/XEM8305_CARRIER.md)
 - [Accelerator design and boards considered](docs/ACCELERATOR_DIRECTION.md)
