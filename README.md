@@ -56,11 +56,10 @@ Simulated data is marked as such, and `eb_accept` refuses it, along with damaged
 | `gateware/` | FIR, CRC, health monitor and UART in VHDL, with their testbenches. |
 | `tests/`, `scripts/` | C and Python tests, HDL verification, diagnostic tools. |
 | `evidence/` | Recorded output of the tests and of a generic synthesis. |
-| `docs/` | Protocol, target board and open work. |
+| `docs/` | Filter, protocol and target board. |
 
 ## Documentation
 
 - [Serial protocol, version 1](docs/PROTOCOL.md)
-- [What's missing before real hardware](docs/RELEASE_GATES.md)
-- [Target board: Opal Kelly XEM8305-AU15P](docs/XEM8305_DECISION.md) and [its carrier](docs/XEM8305_CARRIER.md)
-- [Accelerator design and boards considered](docs/ACCELERATOR_DIRECTION.md)
+- [The FIR filter: rules and measurements](docs/FIR.md)
+- [The board I'm aiming for, and what's missing](docs/BOARD.md)
