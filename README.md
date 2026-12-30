@@ -63,3 +63,13 @@ Simulated data is marked as such, and `eb_accept` refuses it, along with damaged
 - [Serial protocol, version 1](docs/PROTOCOL.md)
 - [The FIR filter: rules and measurements](docs/FIR.md)
 - [The board I'm aiming for, and what's missing](docs/BOARD.md)
+
+## Where it comes from
+
+It began as talk, back in 2018. I started working on it around 2024, in Berlin, after talking with others about how random numbers are made, and carried on in 2025 and 2026 talking it over with people on the Python Italia channel.
+
+In 2026 I put the pieces in order with the help of AI, code included.
+
+## Licence
+
+The code is here to be read. To use it, copy it or build on it, [ask me first](LICENSE).
